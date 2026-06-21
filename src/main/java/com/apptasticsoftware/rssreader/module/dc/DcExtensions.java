@@ -25,7 +25,7 @@ public class DcExtensions {
     private static void channelTagExtensions(FeedExtensionRegistry<? extends DcChannel, ? extends DcItem> registry) {
         registry.addChannelExtension("dc:title", (channel, value) -> { channel.setDcTitle(value); Mapper.mapIfEmpty(value, channel::getTitle, channel::setTitle); });
         registry.addChannelExtension("dc:creator", (channel, value) -> { channel.setDcCreator(value); Mapper.mapIfEmpty(value, channel::getManagingEditor, channel::setManagingEditor); });
-        registry.addChannelExtension("dc:subject", DcChannel::setDcSubject);
+        registry.addChannelExtension("dc:subject", (channel, value) -> { channel.setDcSubject(value); channel.addCategory(value); });
         registry.addChannelExtension("dc:description", DcChannel::setDcDescription);
         registry.addChannelExtension("dc:publisher", DcChannel::setDcPublisher);
         registry.addChannelExtension("dc:contributor", DcChannel::setDcContributor);
